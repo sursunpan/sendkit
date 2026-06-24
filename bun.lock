@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "sendkit-workspace",
+      "dependencies": {
+        "@types/node": "^26.0.0",
+      },
     },
     "packages/cli": {
       "name": "sendkit",
