@@ -3,8 +3,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createClerkClient } from "@clerk/backend";
 import { generateClerkProtectedResourceMetadata } from "@clerk/mcp-tools/server";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { telegramMessageInputSchema } from "sendkit-core";
-import { sendTelegramMessage } from "sendkit-core";
+import { telegramMessageInputSchema } from "@suraj0704/sendkit-core";
+import { sendTelegramMessage } from "@suraj0704/sendkit-core";
 
 const clerkPublishableKey = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
@@ -58,7 +58,10 @@ function createServer(botToken: string) {
 const app = new Hono();
 
 function protectedResourceMetadataUrl(c: Context, botToken: string) {
-  return new URL(`/.well-known/oauth-protected-resource/${botToken}/mcp`, c.req.url);
+  return new URL(
+    `/.well-known/oauth-protected-resource/${botToken}/mcp`,
+    c.req.url,
+  );
 }
 
 function unauthorizationMcpResponse(c: Context, botToken: string) {
@@ -73,7 +76,10 @@ app.get("/.well-known/oauth-protected-resource/:botToken/mcp", (c) => {
   return c.json(
     generateClerkProtectedResourceMetadata({
       publishableKey: clerkPublishableKey,
-      resourceUrl: new URL(`/${c.req.param("botToken")}/mcp`, c.req.url).toString(),
+      resourceUrl: new URL(
+        `/${c.req.param("botToken")}/mcp`,
+        c.req.url,
+      ).toString(),
     }),
   );
 });

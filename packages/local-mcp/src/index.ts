@@ -1,6 +1,9 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { sendTelegramMessage, telegramMessageInputSchema } from "sendkit-core";
+import {
+  sendTelegramMessage,
+  telegramMessageInputSchema,
+} from "@suraj0704/sendkit-core";
 
 const server = new McpServer({
   name: "sendkit-local",
@@ -10,7 +13,9 @@ const server = new McpServer({
 function getTelegramBotToken() {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) {
-    throw new Error("Telegram bot token is required. configure it in you mcp environment");
+    throw new Error(
+      "Telegram bot token is required. configure it in you mcp environment",
+    );
   }
   return token;
 }

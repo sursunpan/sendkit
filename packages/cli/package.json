@@ -1,11 +1,14 @@
 {
-  "name": "sendkit",
+  "name": "@suraj0704/sendkit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
     "commander": "^15.0.0",
-    "sendkit-core": "workspace:*",
+    "@suraj0704/sendkit-core": "workspace:*",
     "zod": "^4.4.3"
+  },
+  "scripts": {
+    "build": "tsdown"
   }
 }
