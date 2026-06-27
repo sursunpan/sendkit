@@ -10,9 +10,7 @@ const server = new McpServer({
 function getTelegramBotToken() {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) {
-    throw new Error(
-      "Telegram bot token is required. configure it in you mcp environment",
-    );
+    throw new Error("Telegram bot token is required. configure it in you mcp environment");
   }
   return token;
 }
