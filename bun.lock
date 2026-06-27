@@ -24,9 +24,6 @@
         "hono": "^4.12.27",
         "sendkit-core": "workspace:*",
       },
-      "devDependencies": {
-        "@types/node": "^26.0.1",
-      },
     },
     "packages/cli": {
       "name": "sendkit",
@@ -51,9 +48,6 @@
         "@modelcontextprotocol/sdk": "^1.29.0",
         "sendkit-core": "workspace:*",
         "zod": "^4.4.3",
-      },
-      "devDependencies": {
-        "@types/node": "^26.0.1",
       },
     },
   },
